@@ -3,8 +3,11 @@
 import { useEffect, useState } from "react";
 import { useCart } from "../context/CartContext";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
-export default function PaymentSuccessPage() {
+function PaymentSuccessContent() {
+  // PASTE ALL YOUR CURRENT CODE HERE
+
   const [orderDetails, setOrderDetails] =
   useState<any>(null);
 
@@ -249,5 +252,13 @@ sessionStorage.setItem(
   </div>
 
 </div>
+  );
+}
+
+export default function PaymentSuccessPage() {
+   return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <PaymentSuccessContent />
+    </Suspense>
   );
 }
